@@ -1,0 +1,26 @@
+Angular Calculator
+import java.util.Scanner;
+public class AngleCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter hour (1-12): ");
+        int hour = sc.nextInt();
+        System.out.print("Enter minute (0-59): ");
+        int minute = sc.nextInt();
+        double hourAngle = (hour % 12) * 30.0 + minute * 0.5;
+        double minuteAngle = minute * 6.0;
+        double diff = hourAngle - minuteAngle;
+        if (diff < 0) {
+            diff = -diff; // absolute difference without Math.abs()
+        }
+        double smallerAngle;
+        if (diff > 180.0) {
+            smallerAngle = 360.0 - diff;
+        } else {
+            smallerAngle = diff;
+        }
+
+        System.out.printf(hour, minute, smallerAngle);
+        sc.close();
+    }
+}
