@@ -1,0 +1,50 @@
+Tarrif Calculator
+import java.util.Scanner;
+public class TariffCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Zone (N/S/E/W): ");
+        char zone = Character.toUpperCase(sc.next().charAt(0));
+        System.out.print("Enter Weight (kg): ");
+        double weight = sc.nextDouble();
+        System.out.print("Hazardous (Yes/No): ");
+        String hazardous = sc.next();
+        System.out.print("Priority (Yes/No): ");
+        String priority = sc.next();
+        double ratePerKg = 0;
+        if (zone == 'N') {
+            ratePerKg = 12;
+        } else if (zone == 'S') {
+            ratePerKg = 15;
+        } else if (zone == 'E') {
+            ratePerKg = 18;
+        } else if (zone == 'W') {
+            ratePerKg = 14;
+        } else {
+            System.out.println("Invalid zone.");
+            sc.close();
+            return;
+        }
+        double baseCharge = weight * ratePerKg;
+        double heavyFee = 0;
+        double hazardFee = 0;
+        if (weight > 50) {
+            heavyFee = baseCharge * 0.10;
+        }
+        if (hazardous.equalsIgnoreCase("Yes") || hazardous.equalsIgnoreCase("Y")) {
+            hazardFee = 500.00;
+        }
+
+        double combinedCharge = baseCharge + heavyFee + hazardFee;
+        double priorityTotal = combinedCharge;
+
+        if (priority.equalsIgnoreCase("Yes") || priority.equalsIgnoreCase("Y")) {
+            priorityTotal = combinedCharge * 1.25;
+        }
+        System.out.printf(baseCharge);
+        System.out.printf(heavyFee);
+        System.out.printf(hazardFee);
+        System.out.printf(priorityTotal);
+        sc.close();
+    }
+}
