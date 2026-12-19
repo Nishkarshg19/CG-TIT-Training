@@ -1,0 +1,35 @@
+Quadraic Root Finder
+import java.util.*;
+public class OuadraticRoot{
+    public static void main(String[]args){
+        Scanner sc = new Scanner System.in;
+        System.out.println("Enter a");
+        double a = scanner.nextDouble();
+        System.out.println("Enter b");
+        double b = scanner.nextDouble();
+        System.out.println("Enter c");
+        double c = scanner.nextDouble();
+        
+        if(a==0){
+            System.out.println("Not a Quadratic Equation");
+            scanner.close();
+            return;
+        }
+        double d =(b*b)-(4*a*c);
+        if(d>0){
+            double root1(-b + Math.sqrt(d));
+            double root2(-b + Math.sqrt(d));
+            System.out.println(d);
+            System.out.println(root1, root2);
+        }
+        else if(d==0){
+            double root = -b/(2*a);
+            System.out.println(d);
+            System.out.println(root);
+        }
+        else{
+            System.out.println(d);
+        }
+        sc.close();
+    }
+}
