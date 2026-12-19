@@ -1,0 +1,29 @@
+Loan Approval
+import java.util.*;
+public class LoanApproval{
+    public staic void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter credit score: ");
+        int creditScore = scanner.nextInt();
+        System.out.println("Enter Annual Income: ");
+        double annualIncome = scanner.nextDouble();
+        System.out.println("Enter debt ratio ");
+        double debtRatio = scanner.nextDouble();
+        
+        String Decision;
+        if(creditScore <600){
+            decision = "rejected";
+        }
+        else if(creditScore>=750 && debtRatio <= 40){
+            decision ="Approved(Prime 9%)";
+        }
+        else if(creditScore>=600 && creditScore <= 749 && debtRatio <= 35 && Annual Income >=400000){
+            decision = "Approved(Standard 11.5%");
+        }
+        else{
+            decision = "Manual Review";
+        }
+        System.out.println(decision);
+        sc.close();
+    }
+}
