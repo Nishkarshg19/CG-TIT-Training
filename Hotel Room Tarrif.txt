@@ -1,0 +1,44 @@
+Hotel Room Tarrif
+import java.util.Scanner;
+
+public class HotelRoomTariff {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter Room Type (S/D/U): ");
+        char roomType = Character.toUpperCase(scanner.next().charAt(0));
+        System.out.print("Enter Nights: ");
+        int nights = scanner.nextInt();
+        System.out.print("Peak Season (Yes/No): ");
+        boolean peakSeason = scanner.next().equalsIgnoreCase("Yes");
+        System.out.print("Weekend (Yes/No): ");
+        boolean weekend = scanner.next().equalsIgnoreCase("Yes");
+        System.out.print("Breakfast (Yes/No): ");
+        boolean breakfast = scanner.next().equalsIgnoreCase("Yes");
+        double baseRate;
+        switch (roomType) {
+            case 'S':
+                baseRate = 2500.0;
+                break;
+            case 'D':
+                baseRate = 4000.0;
+                break;
+            case 'U':
+                baseRate = 7000.0;
+                break;
+            default:
+                System.out.println("Invalid room type.");
+                scanner.close();
+                return;
+        }
+
+        double seasonalRate = peakSeason ? baseRate * 1.25 : baseRate;
+        double extras = (weekend ? 500.0 : 0.0) + (breakfast ? 350.0 : 0.0);
+        double nightlyRate = seasonalRate + extras;
+        double total = nightlyRate * nights;
+
+        System.out.printf( nightlyRate);
+        System.out.printf( nights, total);
+
+        scanner.close();
+    }
+}
